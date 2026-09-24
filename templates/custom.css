@@ -1,0 +1,447 @@
+/* ==========================================================================
+   Knockers Design (https://www.knockers.com.tw/) Brand Design System
+   for Ragic Documentation Site
+   ========================================================================== */
+
+:root {
+  /* Knockers Signature Palette */
+  --knockers-gold: #FFC326;
+  --knockers-gold-hover: #E5A817;
+  --knockers-gold-glow: rgba(255, 195, 38, 0.25);
+  --knockers-gold-bg: rgba(255, 195, 38, 0.08);
+  --knockers-dark-bg: #121214;
+  --knockers-dark-surface: #1A1A1E;
+  --knockers-dark-card: #202025;
+  --knockers-dark-border: #2C2C33;
+
+  /* Starlight Dark Theme Mapping (Default) */
+  --sl-color-accent-low: rgba(255, 195, 38, 0.15);
+  --sl-color-accent: #FFC326;
+  --sl-color-accent-high: #FFD566;
+  --sl-color-white: #F8F8FA;
+  --sl-color-gray-1: #E4E4E7;
+  --sl-color-gray-2: #A1A1AA;
+  --sl-color-gray-3: #71717A;
+  --sl-color-gray-4: #3F3F46;
+  --sl-color-gray-5: #27272A;
+  --sl-color-gray-6: #18181B;
+  --sl-color-black: #121214;
+
+  /* Knockers Geometric Modern Sans Typography */
+  --sl-font-family: Avenir, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+  --sl-font-system: Avenir, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+
+  /* Layout Optimization: Full-width comfortable reading canvas */
+  --sl-content-width: 100%;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #FFFBEB;
+  --sl-color-accent: #D97706;
+  --sl-color-accent-high: #92400E;
+  --sl-color-white: #121214;
+  --sl-color-gray-1: #18181B;
+  --sl-color-gray-2: #27272A;
+  --sl-color-gray-3: #52525B;
+  --sl-color-gray-4: #A1A1AA;
+  --sl-color-gray-5: #E4E4E7;
+  --sl-color-gray-6: #F4F4F5;
+  --sl-color-black: #FFFFFF;
+}
+
+header {
+  border-top: 3px solid #FFC326 !important;
+  backdrop-filter: blur(16px) !important;
+  transition: all 0.3s ease;
+}
+
+.site-title {
+  display: flex !important;
+  align-items: center !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section & Main Title (大標不換行規格)
+   -------------------------------------------------------------------------- */
+.hero {
+  grid-template-columns: 1fr !important;
+  max-width: 100% !important;
+}
+
+.hero .stack {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.hero .copy {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.hero .copy > * {
+  max-width: 100% !important;
+}
+
+.hero h1,
+.hero [data-page-title] {
+  white-space: nowrap !important;
+  word-break: keep-all !important;
+  overflow-wrap: normal !important;
+  font-size: clamp(1.2rem, 4.2vw, 3.25rem) !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--sl-color-white) !important;
+  display: inline-block !important;
+}
+
+.hero .tagline {
+  max-width: 65ch !important;
+  line-height: 1.6 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Knockers Pill-shaped Action Buttons & Hero CTAs
+   -------------------------------------------------------------------------- */
+.sl-link-button,
+.hero .actions a {
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  padding: 0.85rem 1.8rem !important;
+  font-size: 1.05rem !important;
+  letter-spacing: 0.01em !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.6rem !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+}
+
+.sl-link-button.primary,
+.hero .actions a.primary {
+  background: #FFC326 !important;
+  color: #121214 !important;
+  border: 1.5px solid #FFC326 !important;
+  box-shadow: 0 4px 18px rgba(255, 195, 38, 0.38), 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+.sl-link-button.primary:hover,
+.hero .actions a.primary:hover {
+  background: #FFD566 !important;
+  border-color: #FFD566 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 26px rgba(255, 195, 38, 0.5) !important;
+}
+
+.sl-link-button.primary:active,
+.hero .actions a.primary:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(255, 195, 38, 0.3) !important;
+}
+
+.sl-link-button.secondary,
+.sl-link-button.minimal,
+.hero .actions a:nth-child(2),
+.hero .actions a.secondary,
+.hero .actions a.minimal {
+  background: #202026 !important;
+  color: #FFC326 !important;
+  border: 1.5px solid #FFC326 !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 195, 38, 0.12) !important;
+}
+
+.sl-link-button.secondary:hover,
+.sl-link-button.minimal:hover,
+.hero .actions a:nth-child(2):hover,
+.hero .actions a.secondary:hover,
+.hero .actions a.minimal:hover {
+  background: #2D2D36 !important;
+  border-color: #FFD566 !important;
+  color: #FFD566 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(255, 195, 38, 0.28) !important;
+}
+
+.sl-link-button.secondary:active,
+.hero .actions a:nth-child(2):active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Flowchart SVG Container (責任鏈流程圖容器)
+   -------------------------------------------------------------------------- */
+.mermaid-diagram-container {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #141418 !important;
+  border: 1.5px solid #2C2C33 !important;
+  border-radius: 14px !important;
+  padding: 1.5rem !important;
+  margin: 1.75rem 0 !important;
+  overflow-x: auto !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.mermaid-diagram-container svg {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* --------------------------------------------------------------------------
+   Ragic Action Buttons & Save Button Styles (全站動作按鈕實體化樣式)
+   -------------------------------------------------------------------------- */
+.ragic-btn,
+.ragic-action-btn,
+.action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+  background: linear-gradient(180deg, #2D2D35 0%, #1A1A20 100%) !important;
+  color: #FFC326 !important;
+  border: 1.5px solid #FFC326 !important;
+  border-bottom: 2.5px solid #E5A817 !important;
+  padding: 0.22rem 0.65rem !important;
+  border-radius: 7px !important;
+  font-size: 0.88em !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  margin: 0.1rem 0.25rem !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.ragic-btn:hover,
+.ragic-action-btn:hover {
+  background: linear-gradient(180deg, #3A3A46 0%, #24242D 100%) !important;
+  border-color: #FFD566 !important;
+  box-shadow: 0 5px 14px rgba(255, 195, 38, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+.ragic-btn:active,
+.ragic-action-btn:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+.ragic-btn-gold {
+  background: linear-gradient(180deg, #FFD566 0%, #FFC326 100%) !important;
+  color: #121214 !important;
+  border: 1.5px solid #FFC326 !important;
+  border-bottom: 2.5px solid #D97706 !important;
+  box-shadow: 0 3px 10px rgba(255, 195, 38, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+.ragic-btn-gold:hover {
+  background: linear-gradient(180deg, #FFE082 0%, #FFD566 100%) !important;
+  color: #000000 !important;
+}
+
+.ragic-btn-save {
+  background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #60A5FA !important;
+  border-bottom: 2.5px solid #1E40AF !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.ragic-btn-save:hover {
+  background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%) !important;
+}
+
+.ragic-btn-danger {
+  background: linear-gradient(180deg, #EF4444 0%, #B91C1C 100%) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #F87171 !important;
+  border-bottom: 2.5px solid #991B1B !important;
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.ragic-btn-danger:hover {
+  background: linear-gradient(180deg, #F87171 0%, #DC2626 100%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar & Navigation Links
+   -------------------------------------------------------------------------- */
+.sidebar-content a[aria-current='page'] {
+  color: #FFC326 !important;
+  background: rgba(255, 195, 38, 0.12) !important;
+  font-weight: 600 !important;
+  border-left: 3px solid #FFC326 !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] {
+  color: #B45309 !important;
+  background: #FEF3C7 !important;
+  border-left-color: #D97706 !important;
+}
+
+.sidebar-content a:hover:not([aria-current='page']) {
+  color: #FFC326 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Component Containers
+   -------------------------------------------------------------------------- */
+.card {
+  border-radius: 14px !important;
+  border: 1px solid var(--sl-color-gray-5) !important;
+  background: var(--sl-color-gray-6) !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.card:hover {
+  border-color: rgba(255, 195, 38, 0.5) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25), 0 0 16px rgba(255, 195, 38, 0.15) !important;
+}
+
+.card .title {
+  color: #FFC326 !important;
+  font-weight: 700 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Steps Component Numbers in Knockers Gold
+   -------------------------------------------------------------------------- */
+.sl-steps > li::before {
+  background: #FFC326 !important;
+  color: #121214 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 10px rgba(255, 195, 38, 0.4) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Code Highlighting & Copyable Chips
+   -------------------------------------------------------------------------- */
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  background-color: rgba(255, 195, 38, 0.08) !important;
+  padding: 0.18rem 0.45rem;
+  border-radius: 6px;
+  font-size: 0.88em;
+  color: #FFC326 !important;
+  border: 1px solid rgba(255, 195, 38, 0.28) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Tables: Knockers Design Header & Borders
+   -------------------------------------------------------------------------- */
+table th {
+  background: rgba(255, 195, 38, 0.08) !important;
+  border-bottom: 2px solid #FFC326 !important;
+  color: var(--sl-color-white) !important;
+  font-weight: 600 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Starlight Asides / Callouts
+   -------------------------------------------------------------------------- */
+.starlight-aside--note,
+.starlight-aside--tip {
+  border-color: #FFC326 !important;
+  background-color: rgba(255, 195, 38, 0.06) !important;
+}
+
+.starlight-aside--note .starlight-aside__title,
+.starlight-aside--tip .starlight-aside__title {
+  color: #FFC326 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Mermaid Flowchart Container & Print Optimization
+   -------------------------------------------------------------------------- */
+.mermaid-diagram-container {
+  display: flex;
+  justifyContent: center;
+  align-items: center;
+  margin: 2rem 0;
+  padding: 1.6rem 1rem;
+  background: var(--sl-color-gray-6, rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 195, 38, 0.2);
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.mermaid-diagram-container:hover {
+  border-color: rgba(255, 195, 38, 0.45);
+}
+
+.mermaid-diagram-container svg {
+  max-width: 100%;
+  height: auto;
+  min-width: 280px;
+}
+
+/* --------------------------------------------------------------------------
+   Wide-screen Layout Optimization: Remove Left Dead Space & Expand Content
+   -------------------------------------------------------------------------- */
+@media (min-width: 50rem) {
+  .header {
+    grid-template-columns: var(--sl-sidebar-width, 18.75rem) 1fr auto !important;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--sl-sidebar-width, 18.75rem) !important;
+    min-width: var(--sl-sidebar-width, 18.75rem) !important;
+    max-width: var(--sl-sidebar-width, 18.75rem) !important;
+    flex: 0 0 var(--sl-sidebar-width, 18.75rem) !important;
+  }
+
+  .right-sidebar {
+    width: var(--sl-sidebar-width, 18.75rem) !important;
+  }
+
+  :global([data-has-sidebar][data-has-toc]) .main-pane,
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: calc(100% - var(--sl-sidebar-width, 18.75rem)) !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    --sl-content-margin-inline: 0 !important;
+  }
+
+  :global([data-has-sidebar]:not([data-has-toc])) .main-pane,
+  [data-has-sidebar]:not([data-has-toc]) .main-pane {
+    width: 100% !important;
+    max-width: none !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    --sl-content-margin-inline: 0 !important;
+  }
+}
+
+[data-has-sidebar] .content-panel {
+  padding-block: 1.5rem !important;
+  padding-inline: 2.5rem !important;
+}
+
+@media (max-width: 50rem) {
+  [data-has-sidebar] .content-panel {
+    padding-inline: 1.25rem !important;
+  }
+}
+
+[data-has-sidebar] .content-panel .sl-container {
+  margin-inline: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}

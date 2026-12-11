@@ -3,8 +3,11 @@
  * Zero-dependency Web Login UI with 30-day Cookie & Automatic Redirect
  */
 
-const VALID_USER = (typeof process !== 'undefined' && process.env?.DOCS_USER) || 'knockers';
-const VALID_PASS = (typeof process !== 'undefined' && process.env?.DOCS_PASS) || 'knockers2026';
+// 帳密只從 Vercel 環境變數 DOCS_USER、DOCS_PASS 讀取；範本不內建任何預設帳密。
+// 任一未設定時，所有頁面一律回應 503（不放行，也不接受任何登入）。
+const VALID_USER = ((typeof process !== 'undefined' && process.env?.DOCS_USER) || '').trim();
+const VALID_PASS = ((typeof process !== 'undefined' && process.env?.DOCS_PASS) || '').trim();
+const AUTH_CONFIGURED = VALID_USER.length > 0 && VALID_PASS.length > 0;
 const AUTH_COOKIE = 'ragic_docs_token';
 const AUTH_TOKEN = typeof btoa !== 'undefined'
   ? btoa(`${VALID_USER}:${VALID_PASS}`)
@@ -202,6 +205,12 @@ function renderLoginPage(errorMessage = '', redirectTo = '/') {
 
 export default async function middleware(request) {
   try {
+    if (!AUTH_CONFIGURED) {
+      return new Response('手冊登入尚未設定：請在 Vercel 專案設定 DOCS_USER 與 DOCS_PASS 環境變數後重新部署。', {
+        status: 503,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
     const url = new URL(request.url);
     const pathname = url.pathname;
 

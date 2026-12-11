@@ -45,7 +45,7 @@
    * 套用 `templates/custom.css`（Knockers 暗色與立體按鈕系統）。
    * 執行 `scripts/render_mermaid_svg.py` 將責任鏈編譯為純 SVG 元件。
 4. **邊緣中介軟體門禁**：
-   * 部署 `templates/middleware.js`，配置安全帳密。
+   * 部署 `templates/middleware.js`，並在 Vercel 設定 `DOCS_USER`、`DOCS_PASS` 環境變數（範本不含預設帳密，未設定時全站回應 503）。
 5. **Vercel 自動化生產部署**：
    * 執行 `npx vercel --prod --yes` 並設定自訂別名（Alias）。
 

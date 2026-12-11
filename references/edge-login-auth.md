@@ -65,3 +65,19 @@ export const config = {
   matcher: ['/((?!_astro|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js)).*)'],
 };
 ```
+
+---
+
+## 4. 帳密設定（必要，範本不含預設帳密）
+
+- `middleware.js` 只從 Vercel 環境變數 `DOCS_USER`、`DOCS_PASS` 讀取帳密，不內建任何預設值；任一未設定時，所有頁面回應 503「手冊登入尚未設定」，不放行也不接受登入。
+- 每個手冊站各自設定一組帳密，部署前執行：
+
+```bash
+npx vercel env add DOCS_USER production
+npx vercel env add DOCS_PASS production
+npx vercel --scope <team-scope> --prod --yes
+```
+
+- 帳密不得寫進 `middleware.js`、repo 或手冊內容。更換密碼＝修改環境變數後重新部署；Cookie 由帳密推導，舊 Cookie 會自動失效。
+- 帳密只能用英數與一般符號（Latin-1）：`btoa` 不接受中文，含中文時中介軟體無法啟動。

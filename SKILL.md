@@ -144,6 +144,7 @@ python3 scripts/audit_docs_against_ragic.py --strict
 1. **Edge Login Gate 部署**：
    - 依循 [`references/edge-login-auth.md`](references/edge-login-auth.md) 在專案根目錄部署 `middleware.js`。
    - 免資料庫、純靜態相容，未授權時呈現 Knockers 美觀登入介面，成功後簽發 30 天 Cookie。
+   - **先設定帳密**：在 Vercel 設定 `DOCS_USER`、`DOCS_PASS` 環境變數（`npx vercel env add …`，見 `references/edge-login-auth.md` §4）。範本不含預設帳密，未設定時全站回應 503。
 2. **部署至 Vercel Production**：
    ```bash
    npx vercel --scope <team-scope> --prod --yes

@@ -339,6 +339,189 @@ code {
   border: 1px solid rgba(255, 195, 38, 0.28) !important;
 }
 
+:root[data-theme='light'] code {
+  color: #92400E !important;
+  background-color: #FEF3C7 !important;
+  border-color: #FDE68A !important;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Click-to-Copy Chips (for Ragic mock data entry)
+   -------------------------------------------------------------------------- */
+code:not(pre code) {
+  cursor: copy;
+  position: relative;
+  display: inline-block;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+code:not(pre code):hover {
+  background-color: rgba(255, 195, 38, 0.22) !important;
+  border-color: #FFC326 !important;
+  box-shadow: 0 0 10px rgba(255, 195, 38, 0.35);
+  transform: translateY(-1px);
+}
+
+:root[data-theme='light'] code:not(pre code):hover {
+  background-color: #FDE68A !important;
+  border-color: #D97706 !important;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.25);
+}
+
+code:not(pre code):active {
+  transform: scale(0.95);
+}
+
+code:not(pre code).copied {
+  background-color: rgba(16, 185, 129, 0.25) !important;
+  border-color: #10B981 !important;
+  color: #10B981 !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
+  transform: scale(1.05);
+}
+
+:root[data-theme='light'] code:not(pre code).copied {
+  background-color: #D1FAE5 !important;
+  border-color: #059669 !important;
+  color: #065F46 !important;
+}
+
+/* Floating Toast Notification */
+.copy-chip-toast {
+  position: fixed;
+  bottom: 2.2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(20, 20, 22, 0.96);
+  color: #F4F4F5;
+  border: 1px solid rgba(255, 195, 38, 0.55);
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 195, 38, 0.25);
+  padding: 0.65rem 1.3rem;
+  border-radius: 9999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 999999;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  backdrop-filter: blur(12px);
+}
+
+:root[data-theme='light'] .copy-chip-toast {
+  background: rgba(255, 255, 255, 0.98);
+  color: #18181B;
+  border: 1px solid #D97706;
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.15), 0 0 15px rgba(217, 119, 6, 0.25);
+}
+
+.copy-chip-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.copy-chip-toast .copy-toast-icon {
+  font-size: 1.15em;
+}
+
+.copy-chip-toast code {
+  background: rgba(255, 195, 38, 0.22) !important;
+  color: #FFC326 !important;
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  border: none !important;
+  cursor: default !important;
+}
+
+:root[data-theme='light'] .copy-chip-toast code {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+}
+
+/* --------------------------------------------------------------------------
+   Collapsible Field Specification Details Block (Option B)
+   -------------------------------------------------------------------------- */
+details.field-spec-details {
+  margin: 2.2rem 0;
+  padding: 0.9rem 1.4rem;
+  border-radius: 12px;
+  background: rgba(255, 195, 38, 0.04);
+  border: 1px solid rgba(255, 195, 38, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+details.field-spec-details[open] {
+  padding: 1.4rem;
+  background: rgba(255, 195, 38, 0.06);
+  border-color: rgba(255, 195, 38, 0.5);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='light'] details.field-spec-details {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+:root[data-theme='light'] details.field-spec-details[open] {
+  background: #FEF3C7;
+  border-color: #D97706;
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.12);
+}
+
+details.field-spec-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #FFC326;
+  outline: none;
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
+}
+
+:root[data-theme='light'] details.field-spec-details summary {
+  color: #B45309;
+}
+
+details.field-spec-details summary::-webkit-details-marker {
+  display: none;
+}
+
+details.field-spec-details summary::before {
+  content: '▶';
+  display: inline-block;
+  font-size: 0.8em;
+  transition: transform 0.2s ease;
+  color: #FFC326;
+}
+
+:root[data-theme='light'] details.field-spec-details summary::before {
+  color: #B45309;
+}
+
+details.field-spec-details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+details.field-spec-details summary:hover {
+  color: #FDE047;
+}
+
+:root[data-theme='light'] details.field-spec-details summary:hover {
+  color: #92400E;
+}
+
+details.field-spec-details summary .summary-hint {
+  font-size: 0.85em;
+  font-weight: 400;
+  opacity: 0.75;
+  margin-left: auto;
+}
 /* --------------------------------------------------------------------------
    Tables: Knockers Design Header & Borders
    -------------------------------------------------------------------------- */
